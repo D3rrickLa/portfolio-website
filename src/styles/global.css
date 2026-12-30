@@ -1,11 +1,68 @@
 @import "tailwindcss";
 
-@theme {
-  --color-brand-bg: #0f172a;
-  --color-brand-surface: #1e293b;
-  --color-brand-primary: #6366f1;
-  --color-brand-text: #f8fafc;
-  --color-brand-muted: #94a3b8;
+/* 
+Design element	  Direction
+Typography	      Traditional, professional sans-serif
+Light background	#FAFCFF
+Dark background	  #25282B
+Accent	          Muted blue
+Layout	          Structured, spacious, editorial
+Navigation	      Simple text links
+Experience	      Clean chronological list
+Projects	        Larger previews with minimal decoration
+Animations	      Subtle and purposeful
+
+INSPIRATION
+- https://www.lelandjansen.com/
+- https://adenekan.me/
+*/
+
+/* Default: Dark theme */
+:root {
+  color-scheme: dark;
+
+  --bg: #090B0D;
+  --surface: #191D21;
+  --primary-text: #F2F3F4;
+  --secondary-text: #ADB4BC;
+  --border: #292E33;
+  --accent: #79A7E8;
+}
+
+/* Automatic light theme */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+
+    --bg: #FAFCFF;
+    --surface: #FFFFFF;
+    --primary-text: #3F4042;
+    --secondary-text: #4C5C75;
+    --border: #E4E8ED;
+    --accent: #3779DB;
+  }
+}
+
+/* Manually selected light theme */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #FAFCFF;
+  --surface: #FFFFFF;
+  --primary-text: #3F4042;
+  --secondary-text: #4C5C75;
+  --border: #E4E8ED;
+  --accent: #3779DB;
+}
+
+/* Tailwind theme tokens */
+@theme inline {
+  --color-brand-bg: var(--bg);
+  --color-brand-surface: var(--surface);
+  --color-brand-primary-text: var(--primary-text);
+  --color-brand-secondary-text: var(--secondary-text);
+  --color-brand-border: var(--border);
+  --color-brand-accent: var(--accent);
 }
 
 html {
