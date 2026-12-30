@@ -1,14 +1,68 @@
 ---
-import Layout from '../layouts/Layout.astro';
- 
+import Container from "../components/Container.astro";
+import Hero from "../components/Hero.astro";
+import Navbar from "../components/Navbar.astro";
+import Layout from "../layouts/Layout.astro";
+
 // Layout:
 //   Hero Section: who I am, stack, and killer hook
 //   Experience / Achievements: Where I worked / significant tech milestone
 //   Feature Projects: 2 - 3 projects I am proud of, with architecture details, GH link, and live demo (if app.)
 //   Footer
-
 ---
 
 <Layout>
- 
+    <Navbar title="Derrick La" href="/" />
+
+    <main>
+        <section id="home">
+            <Container className="flex flex-col justify-center min-h-[50vh] py-24">
+                <Hero />
+            </Container>
+        </section>
+
+        <!-- Experience, Projects, etc. -->
+        <section id="experience">
+            <Container className="flex flex-col justify-center min-h-[50vh] py-24">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-primary-text leading-[1.15] mb-10">
+                    Experience
+                </h2>
+
+                <p class="text-mm text-brand-muted leading-relaxed max-w-5xl mb-10">
+                    I have experience in software development, automation, and
+                    cybersecurity. I have worked on various projects that have
+                    allowed me to explore different aspects of technology and
+                    problem-solving.
+                </p>
+            </Container>
+        </section>
+        <section id="projects">
+            <Container className="flex flex-col justify-center min-h-[50vh] py-24">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-primary-text leading-[1.15] mb-10">
+                    Projects
+                </h2>
+
+                <p class="text-mm text-brand-muted leading-relaxed max-w-5xl mb-10">
+                    Here are some of the projects I have worked on, showcasing
+                    my skills and interests in technology. Each project
+                    highlights different aspects of my expertise and
+                    problem-solving abilities.
+                </p>
+            </Container>
+        </section>
+        <section id="contact">
+            <Container className="flex flex-col justify-center min-h-[50vh] py-24">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-primary-text leading-[1.15] mb-10">
+                    Contact
+                </h2>
+
+                <p class="text-mm text-brand-muted leading-relaxed max-w-5xl mb-10">
+                    If you would like to get in touch with me, please feel free
+                    to reach out via email or connect with me on LinkedIn. I am
+                    always open to discussing new opportunities, collaborations,
+                    or just having a chat about technology and innovation.
+                </p>
+            </Container>
+        </section>
+    </main>
 </Layout>
