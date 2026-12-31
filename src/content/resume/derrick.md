@@ -8,6 +8,15 @@ github: "https://github.com/D3rrickLa"
 
 ## Work Experience
 
+### IT & Administrative Assistant | Punjabi Community Health Services 
+*Jun 2026 - Aug 2026 | Brampton, ON*
+* Executed Windows 10 to Windows 11 Pro upgrades on new and existing workstations, preparing and configuring 
+devices for the organisation's transition to Microsoft Azure and Microsoft 365 cloud services. 
+* Supported cloud migration readiness by assisting with initial Azure configurations, workstation preparation, and 
+infrastructure planning to facilitate future deployment. 
+* Conducted IT asset inventory and equipment tracking, maintaining accurate records of 100+ hardware devices 
+and technology resources to support asset management. 
+
 ### Cybersecurity Analyst | PointClickCare
 *Jan 2025 - Apr 2025 | Mississauga, ON*
 
@@ -54,8 +63,28 @@ github: "https://github.com/D3rrickLa"
 
 ## Education
 
-* **Bachelor of Science in Computer Science** — York University (Starting Fall 2026 | North York, ON)
-* **Advanced Diploma in Computer System Technology** — Sheridan College (April 2025 | Brampton, ON)
+<div class="education-list">
+    <div class="education-item">
+        <div class="education-main">
+            <strong>Bachelor of Science in Computer Science</strong>
+            <span>York University</span>
+        </div>
+        <div class="education-meta">
+            <span>Sept 2026 – Sept 2029 (Expected)</span>
+            <span>North York, ON</span>
+        </div>
+    </div>
+    <div class="education-item">
+        <div class="education-main">
+            <strong>Advanced Diploma in Computer System Technology</strong>
+            <span>Sheridan College</span>
+        </div>
+        <div class="education-meta">
+            <span>April 2025</span>
+            <span>Brampton, ON</span>
+        </div>
+    </div>
+</div>
 
 ---
 

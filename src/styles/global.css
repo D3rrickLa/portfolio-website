@@ -68,3 +68,15 @@ INSPIRATION
 html {
   scroll-behavior: smooth;
 }
+
+/* when no data-theme is set/system prefers dark mode */
+:root {
+    color-scheme: dark;
+
+    --bg: #090B0D;
+    --surface: #191D21;
+    --primary-text: #F2F3F4;
+    --secondary-text: #ADB4BC;
+    --border: #292E33;
+    --accent: #79A7E8;
+}

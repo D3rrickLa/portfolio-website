@@ -8,6 +8,7 @@ interface NavLink {
     href: string;
     icon: string;
 }
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 
 const navItems: NavLink[] = [
     {
@@ -22,7 +23,7 @@ const navItems: NavLink[] = [
     },
     {
         label: "Resume (PDF)",
-        href: `${import.meta.env.BASE_URL}resume`,
+        href: `${base}resume`,
         icon: "resume",
     },
 ];
