@@ -1,0 +1,230 @@
+---
+interface ProjectProps {
+    title: string;
+    category: string;
+    description: string;
+    year: string;
+    techStack: string[];
+    github?: string;
+    demo?: string;
+}
+
+const projects: ProjectProps[] = [
+    {
+        title: "TinyHandsTalk",
+        category: "Machine Learning / Computer Vision",
+        description:
+            "Developed a custom machine learning model for recognising baby sign language, supported by a web interface designed to demonstrate its predictions.",
+        year: "2024",
+        techStack: ["Python", "TensorFlow", "Angular"],
+    },
+    {
+        title: "UrbanVectors",
+        category: "Vector Databases / Similarity Search",
+        description:
+            "An exploration of vector databases and similarity search, using city data to investigate how different locations can be compared and recommended based on their characteristics.",
+        year: "2026",
+        techStack: ["Python", "PostgreSQL", "pgvector"],
+    },
+    {
+        title: "JUCE Audio Player",
+        category: "Audio Development / C++",
+        description:
+            "Developed an audio player using the JUCE framework to experiment with audio playback and test VST plugins.",
+        year: "2024",
+        techStack: ["C++", "JUCE", "DSP"],
+    },
+    {
+        title: "FortuneLink",
+        category: "Full-Stack Web Application",
+        description:
+            "A personal finance tracking application built to explore full-stack development, data management, and financial visualisation.",
+        year: "2025 - 2026",
+        techStack: [
+            "Java",
+            "Spring Boot",
+            "TypeScript",
+            "Next.js",
+            "Redis",
+            "PostgreSQL",
+        ],
+    },
+];
+---
+
+<div class="max-w-5xl">
+    <!-- Section label -->
+    <div class="flex items-center gap-4 mb-12">
+        <span
+            class="font-mono text-xs sm:text-sm uppercase
+                   tracking-widest text-brand-muted"
+        >
+            03 / PROJECTS
+        </span>
+
+        <div class="h-px flex-1 bg-brand-muted/20"></div>
+    </div>
+
+    <!-- Section heading -->
+    <h2
+        class="text-3xl sm:text-4xl font-semibold
+               tracking-tight text-primary-text mb-6"
+    >
+        Things I've built.
+    </h2>
+
+    <p
+        class="text-base sm:text-lg text-brand-muted
+               leading-relaxed max-w-2xl mb-12"
+    >
+        A selection of projects where I've explored ideas, experimented with
+        technology, and solved interesting problems.
+    </p>
+
+    <!-- Projects grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {projects.map((project) => (
+            <article
+                class="group flex flex-col
+                       rounded-xl
+                       bg-white/[0.02]
+                       border border-brand-muted/20
+                       p-6 sm:p-7
+                       hover:bg-white/[0.04]
+                       hover:border-purple-400/40
+                       transition-colors duration-300"
+            >
+                <!-- Category and year -->
+                <div
+                    class="flex flex-wrap items-start
+                           justify-between gap-3 mb-5"
+                >
+                    <span
+                        class="font-mono text-[11px] uppercase
+                               tracking-wider text-brand-muted"
+                    >
+                        {project.category}
+                    </span>
+
+                    {project.year && (
+                        <span
+                            class="font-mono text-xs
+                                   text-brand-muted whitespace-nowrap"
+                        >
+                            {project.year}
+                        </span>
+                    )}
+                </div>
+
+                <!-- Project title -->
+                <h3
+                    class="text-xl sm:text-2xl font-semibold
+                           tracking-tight text-primary-text mb-4"
+                >
+                    {project.title}
+                </h3>
+
+                <!-- Description -->
+                <p
+                    class="text-sm sm:text-base text-brand-muted
+                           leading-relaxed mb-6"
+                >
+                    {project.description}
+                </p>
+
+                <!-- Bottom content -->
+                <div class="mt-auto">
+                    <!-- Tech stack -->
+                    {project.techStack.length > 0 && (
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            {project.techStack.map((tech) => (
+                                <span
+                                    class="font-mono text-[11px]
+                                           text-brand-muted
+                                           border border-brand-muted/20
+                                           rounded-md px-2.5 py-1"
+                                >
+                                    {tech}
+                                </span>
+                            ))}
+                        </div>
+                    )}
+
+                    <!-- Project links -->
+                    {(project.github || project.demo) && (
+                        <div
+                            class="flex flex-wrap items-center gap-6
+                                   pt-5 border-t border-brand-muted/20"
+                        >
+                            {project.github && (
+                                <a
+                                    href={project.github}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="group/link inline-flex items-center
+                                           gap-2 text-sm font-medium
+                                           text-primary-text
+                                           hover:text-purple-400
+                                           transition-colors"
+                                >
+                                    GitHub
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="16"
+                                        height="16"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.8"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                        class="transition-transform duration-200
+                                               group-hover/link:translate-x-0.5
+                                               group-hover/link:-translate-y-0.5"
+                                    >
+                                        <path d="M7 17 17 7" />
+                                        <path d="M7 7h10v10" />
+                                    </svg>
+                                </a>
+                            )}
+
+                            {project.demo && (
+                                <a
+                                    href={project.demo}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="group/link inline-flex items-center
+                                           gap-2 text-sm font-medium
+                                           text-primary-text
+                                           hover:text-purple-400
+                                           transition-colors"
+                                >
+                                    Live demo
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="16"
+                                        height="16"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.8"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                        class="transition-transform duration-200
+                                               group-hover/link:translate-x-0.5
+                                               group-hover/link:-translate-y-0.5"
+                                    >
+                                        <path d="M7 17 17 7" />
+                                        <path d="M7 7h10v10" />
+                                    </svg>
+                                </a>
+                            )}
+                        </div>
+                    )}
+                </div>
+            </article>
+        ))}
+    </div>
+</div>

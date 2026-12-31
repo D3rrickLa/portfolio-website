@@ -1,0 +1,57 @@
+---
+import ArrowDown from "./icons/ArrowDown.astro";
+import ArrowUpRight from "./icons/ArrowUpRight.astro";
+---
+
+<div class="max-w-5xl">
+    <!-- Eyebrow -->
+    <p class="font-mono text-xs sm:text-sm uppercase tracking-widest text-brand-muted mb-8">
+        SOFTWARE · SYSTEMS · SECURITY
+    </p>
+
+    <!-- Introduction -->
+    <h1 class="max-w-4xl">
+        <span class="block text-2xl sm:text-3xl text-brand-muted mb-5">
+            Hi, I'm Derrick La.
+        </span>
+
+        <span class="block text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-primary-text leading-[1.15]">
+            Interested in how systems work, how they break, and how to make them
+            better.
+        </span>
+    </h1>
+
+    <!-- Description -->
+    <p class="text-base sm:text-lg text-brand-muted leading-relaxed max-w-3xl mt-8 mb-10">
+        I'm a computer science student exploring software engineering,
+        automation, and cybersecurity. I enjoy understanding complex systems,
+        solving practical problems, and building things that make a difference.
+    </p>
+
+    <!-- Navigation links -->
+    <div class="flex flex-wrap items-center gap-8">
+        <!-- Primary CTA -->
+        <a
+            href="#experience"
+            class="group inline-flex items-center gap-2 text-md text-brand-muted hover:text-purple-400 transition-colors"
+        >
+            Explore my work
+            <ArrowUpRight
+                size={20}
+                className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
+        </a>
+
+        <!-- Secondary CTA -->
+        <a
+            href="#about"
+            class="group inline-flex items-center gap-2 text-md text-brand-muted hover:text-emerald-400 transition-colors"
+        >
+            More about me
+            <ArrowDown
+                size={20}
+                className="transition-transform duration-200 group-hover:translate-y-1"
+            />
+        </a>
+    </div>
+</div>

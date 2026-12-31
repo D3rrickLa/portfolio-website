@@ -1,199 +1,330 @@
 ---
-// src/pages/resume.astro
 import Layout from "../layouts/Layout.astro";
+import Container from "../components/Container.astro";
 import { getEntry, render } from "astro:content";
 
-// Fetch the resume markdown file
-const entry = await getEntry("resume", "derrick");
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const homeUrl = base;
+const pdfUrl = `${base}documents/resume.pdf`;
 
+const entry = await getEntry("resume", "derrick");
 if (!entry) {
-  return Astro.redirect("/404");
+    return Astro.redirect(`${import.meta.env.BASE_URL}404`);
 }
 
 const { name, location, email, linkedin, github } = entry.data;
-
-// Use the modern render function passing the entry object
 const { Content } = await render(entry);
 ---
 
 <Layout title={`${name} | Resume`}>
-  <!-- 
-    Centering Wrapper:
-    Using flex items-center justify-center pulls your card 
-    into the exact center of the page.
-  -->
-  <div
-    class="min-h-screen w-full flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8"
-  >
-    <!-- Styled Resume Card -->
-    <div
-      class="max-w-4xl w-full bg-white dark:bg-slate-900 shadow-2xl rounded-2xl border border-slate-200/60 dark:border-slate-800/80 overflow-hidden transition-shadow duration-300 hover:shadow-2xl"
-    >
-      <!-- Top Action Bar -->
-      <div
-        class="bg-slate-950 px-6 sm:px-8 py-4 flex flex-row justify-between items-center gap-4 border-b border-slate-800"
-      >
-        <div class="flex items-center">
-          <a
-            href="/portfolio-website"
-            class="inline-flex items-center gap-1.5 text-slate-400 hover:text-white text-xs sm:text-sm font-semibold transition-colors"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="2.5"
-              stroke="currentColor"
-              class="w-3.5 h-3.5"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"></path>
-            </svg>
-            Back to Home
-          </a>
-        </div>
-        <a
-          href={`${import.meta.env.BASE_URL}/documents/resume.pdf`}
-          download="Derrick_La_Resume.pdf"
-          class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white font-semibold px-4 py-2 rounded-lg text-sm transition-all duration-200 shadow-sm"
-        >
-          <!-- Fixed SVG Size -->
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke-width="2.5"
-            stroke="currentColor"
-            class="w-4 h-4 flex-shrink-0"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"
-            ></path>
-          </svg>
-          <span class="hidden sm:inline">Download PDF</span>
-        </a>
-      </div>
+    <main class="min-h-screen">
+        <Container className="py-12 sm:py-20">
+            <div class="max-w-5xl">
+                <!-- Navigation -->
+                <div class="flex flex-wrap items-center justify-between gap-6 mb-20">
+                    <!-- Back link -->
+                    <a
+                        href={homeUrl}
+                        class="group inline-flex items-center gap-2
+                               text-sm font-medium text-brand-muted
+                               hover:text-primary-text transition-colors"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            class="transition-transform duration-200
+                                   group-hover:-translate-x-1"
+                        >
+                            <path d="M19 12H5" />
+                            <path d="m12 19-7-7 7-7" />
+                        </svg>
+                        Back to portfolio
+                    </a>
 
-      <!-- Main Resume Container -->
-      <main class="p-8 sm:p-12 text-slate-800 dark:text-slate-200">
-        <!-- Header pulled from frontmatter -->
-        <header
-          class="border-b border-slate-200 dark:border-slate-800 pb-6 text-center sm:text-left mb-8"
-        >
-          <h1
-            class="text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight sm:text-5xl"
-          >
-            {name}
-          </h1>
-          <p
-            class="text-lg text-slate-600 dark:text-slate-400 font-medium mt-2"
-          >
-            {location}
-          </p>
+                    <!-- Download -->
+                    <a
+                        href={pdfUrl}
+                        download="Derrick_La_Resume.pdf"
+                        class="group inline-flex items-center gap-2
+                               text-sm font-medium text-primary-text
+                               border-b border-brand-muted pb-1
+                               hover:text-purple-400
+                               hover:border-purple-400
+                               transition-colors"
+                    >
+                        Download PDF
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            class="transition-transform duration-200
+                                   group-hover:translate-y-0.5"
+                        >
+                            <path d="M12 3v12" />
+                            <path d="m7 10 5 5 5-5" />
+                            <path d="M5 17v4h14v-4" />
+                        </svg>
+                    </a>
+                </div>
 
-          <div
-            class="mt-4 flex flex-wrap justify-center sm:justify-start gap-y-2 gap-x-4 text-sm text-slate-500 dark:text-slate-400"
-          >
-            <a
-              href={`mailto:${email}`}
-              class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center gap-1.5"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke-width="1.5"
-                stroke="currentColor"
-                class="w-4 h-4 text-slate-400"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25H4.5a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5H4.5a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"
-                ></path>
-              </svg>
-              {email}
-            </a>
-            <span class="hidden sm:inline text-slate-300 dark:text-slate-700"
-              >|</span
-            >
-            <a
-              href={linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-            >
-              LinkedIn
-            </a>
-            <span class="hidden sm:inline text-slate-300 dark:text-slate-700"
-              >|</span
-            >
-            <a
-              href={github}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-            >
-              GitHub
-            </a>
-          </div>
-        </header>
+                <!-- Section label -->
+                <div class="flex items-center gap-4 mb-12">
+                    <span
+                        class="font-mono text-xs sm:text-sm
+                               uppercase tracking-widest text-brand-muted"
+                    >
+                        RESUME / DERRICK LA
+                    </span>
 
-        <!-- Zero-Dependency Styled Markdown Body -->
-        <div class="resume-content">
-          <Content />
-        </div>
-      </main>
-    </div>
-  </div>
+                    <div class="h-px flex-1 bg-brand-muted/20"></div>
+                </div>
+
+                <!-- Header -->
+                <header class="mb-16">
+                    <h1
+                        class="text-4xl sm:text-5xl lg:text-6xl
+                               font-semibold tracking-tight
+                               text-primary-text leading-[1.15] mb-6"
+                    >
+                        Experience & qualifications.
+                    </h1>
+
+                    <p
+                        class="text-base sm:text-lg text-brand-muted
+                               leading-relaxed max-w-3xl mb-8"
+                    >
+                        A detailed overview of my education, professional
+                        experience, and technical background.
+                    </p>
+
+                    <!-- Contact information -->
+                    <div
+                        class="flex flex-wrap items-center
+                               gap-x-6 gap-y-3 text-sm text-brand-muted"
+                    >
+                        <span>{location}</span>
+
+                        <a
+                            href={`mailto:${email}`}
+                            class="hover:text-purple-400 transition-colors"
+                        >
+                            {email}
+                        </a>
+
+                        <a
+                            href={linkedin}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="hover:text-purple-400 transition-colors"
+                        >
+                            LinkedIn
+                        </a>
+
+                        <a
+                            href={github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="hover:text-purple-400 transition-colors"
+                        >
+                            GitHub
+                        </a>
+                    </div>
+                </header>
+
+                <!-- Resume content -->
+                <div class="resume-content">
+                    <Content />
+                </div>
+
+                <!-- Bottom navigation -->
+                <div
+                    class="mt-20 pt-8 border-t border-brand-muted/20
+                           flex flex-wrap justify-between gap-6"
+                >
+                    <a
+                        href={homeUrl}
+                        class="text-sm text-brand-muted
+                               hover:text-purple-400 transition-colors"
+                    >
+                        Back to portfolio
+                    </a>
+
+                    <a
+                        href={pdfUrl}
+                        download="Derrick_La_Resume.pdf"
+                        class="text-sm text-primary-text
+                               hover:text-purple-400 transition-colors"
+                    >
+                        Download résumé PDF
+                    </a>
+                </div>
+            </div>
+        </Container>
+    </main>
 </Layout>
 
 <style is:global>
-  /* Tells Tailwind v4 to load the utility dictionary for @apply */
-  @reference "tailwindcss";
+    /* Section headings */
+    .resume-content h2 {
+        color: var(--primary-text);
+        font-size: 1.5rem;
+        font-weight: 600;
+        letter-spacing: -0.025em;
 
-  /* 1. Category Headers */
-  .resume-content h2 {
-    @apply text-lg sm:text-xl font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 border-b-2 border-blue-500/10 pb-1 mt-8 mb-4;
-  }
-  .resume-content h2 {
-    @apply text-xl font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 border-b-2 border-blue-500/10 pb-1 mt-8 mb-4;
-  }
+        margin: 3rem 0 1.5rem;
+        padding-bottom: 1rem;
 
-  .resume-content h3 {
-    @apply text-lg font-bold text-slate-900 dark:text-white mt-5 mb-2;
-  }
+        border-bottom: 1px solid var(--border);
+    }
 
-  /* Handle the job titles and bolding */
-  .resume-content strong {
-    @apply font-semibold text-slate-900 dark:text-white;
-  }
+    /* Job titles */
+    .resume-content h3 {
+        color: var(--primary-text);
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin: 2rem 0 0.5rem;
+    }
 
-  /* Style the dates/locations if they are italicized */
-  .resume-content em {
-    @apply text-sm text-slate-500 dark:text-slate-400 not-italic font-medium;
-  }
+    /* Bold text */
+    .resume-content strong {
+        color: var(--primary-text);
+        font-weight: 600;
+    }
 
-  /* List and bullet points styling */
-  .resume-content ul {
-    @apply list-disc pl-5 space-y-1.5 my-3;
-  }
+    /* Dates and locations */
+    .resume-content em {
+        color: var(--secondary-text);
+        font-size: 0.875rem;
+        font-style: normal;
+        font-weight: 500;
+    }
 
-  .resume-content li {
-    @apply text-slate-600 dark:text-slate-300 text-sm leading-relaxed;
-  }
+    /* Lists */
+    .resume-content ul {
+        list-style: disc;
+        padding-left: 1.25rem;
+        margin: 1rem 0;
+    }
 
-  /* Style horizontal rules */
-  .resume-content hr {
-    @apply border-slate-200 dark:border-slate-800 my-8;
-  }
+    .resume-content li {
+        color: var(--secondary-text);
+        font-size: 1rem;
+        line-height: 1.7;
+        margin-bottom: 0.5rem;
+    }
 
-  /* Style simple paragraphs */
-  .resume-content p {
-    @apply text-slate-600 dark:text-slate-300 text-sm my-2;
-  }
+    /* Paragraphs */
+    .resume-content p {
+        color: var(--secondary-text);
+        font-size: 1rem;
+        line-height: 1.7;
+        margin: 0.75rem 0;
+    }
+
+    /* Dividers */
+    .resume-content hr {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 2.5rem 0;
+    }
+
+    /* Links */
+    .resume-content a {
+        color: var(--primary-text);
+        text-decoration: underline;
+        text-decoration-color: var(--border);
+        text-underline-offset: 4px;
+        transition: color 0.2s ease;
+    }
+
+    .resume-content a:hover {
+        color: var(--accent);
+    }
+
+    /* Education */
+    .resume-content .education-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1.75rem;
+        margin: 1.5rem 0 2rem;
+    }
+
+    .resume-content .education-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 2rem;
+    }
+
+    .resume-content .education-main {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+
+    .resume-content .education-main strong {
+        color: var(--primary-text);
+        font-size: 1rem;
+        font-weight: 600;
+    }
+
+    .resume-content .education-main span {
+        color: var(--secondary-text);
+        font-size: 0.9rem;
+    }
+
+    .resume-content .education-meta {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0.35rem;
+        text-align: right;
+        flex-shrink: 0;
+    }
+
+    .resume-content .education-meta span {
+        color: var(--secondary-text);
+        font-size: 0.85rem;
+    }
+
+    /* Mobile */
+    @media (max-width: 640px) {
+        .resume-content h2 {
+            font-size: 1.25rem;
+        }
+
+        .resume-content h3 {
+            font-size: 1.125rem;
+        }
+
+        .resume-content li,
+        .resume-content p {
+            font-size: 0.875rem;
+        }
+
+        .resume-content .education-item {
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .resume-content .education-meta {
+            align-items: flex-start;
+            text-align: left;
+        }
+    }
 </style>

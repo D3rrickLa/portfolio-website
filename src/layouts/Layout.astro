@@ -1,23 +1,26 @@
 ---
-// src/layouts/Layout.astro
-import "../styles/global.css"; 
-import MouseGlow from '../components/MouseGlow.astro'; 
+import "../styles/global.css";
+
 interface Props {
   title?: string;
+  favicon?: string;
 }
-const { title = "Derrick La" } = Astro.props;
+
+const { title = "Derrick La", favicon = "favicon.svg" } = Astro.props;
+const faviconUrl = `${import.meta.env.BASE_URL}${favicon.replace(/^\/+/, "")}`;
 ---
+
 <!doctype html>
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={`${faviconUrl}?v=2`} />
     <title>{title}</title>
   </head>
-  <body class="bg-brand-bg text-brand-text font-sans antialiased min-h-screen">
+
+  <body class="bg-brand-bg text-brand-primary-text font-sans antialiased min-h-screen">
     <slot />
-    <MouseGlow />
 
     <script>
       document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
@@ -32,6 +35,14 @@ const { title = "Derrick La" } = Astro.props;
           });
         });
       });
+
+      const savedTheme = localStorage.getItem("theme");
+      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
+        .matches
+        ? "dark"
+        : "light";
+
+      document.documentElement.dataset.theme = savedTheme || systemTheme;
     </script>
   </body>
 </html>

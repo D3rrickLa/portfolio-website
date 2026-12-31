@@ -1,0 +1,2 @@
+PURPOSE OF THIS BRANCH: redoing the colour scheme and UI layout of the website, looks too AI, which yeah it basically is given I copied/sourced
+my insipration from places that propbably used AI as well
