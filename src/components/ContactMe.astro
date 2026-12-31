@@ -7,6 +7,7 @@ interface NavLink {
     label: string;
     href: string;
     icon: string;
+    external?: boolean;
 }
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 
@@ -15,16 +16,19 @@ const navItems: NavLink[] = [
         label: "GitHub",
         href: "https://github.com/D3rrickla",
         icon: "github",
+        external: true,
     },
     {
         label: "LinkedIn",
         href: "https://www.linkedin.com/in/derrick-la/",
         icon: "linkedin",
+        external: true,
     },
     {
         label: "Resume (PDF)",
         href: `${base}resume`,
         icon: "resume",
+        external: false,
     },
 ];
 ---
@@ -105,12 +109,15 @@ const navItems: NavLink[] = [
                     {navItems.map((item) => (
                         <a
                             href={item.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="group flex items-center justify-between
-                            py-3 border-b border-brand-muted/20
-                            hover:border-purple-400/50
-                            transition-colors"
+                            target={item.external ? "_blank" : "_self"}
+                            rel={
+                                item.external
+                                    ? "noopener noreferrer"
+                                    : undefined
+                            }
+                            class="group inline-flex items-center gap-2
+           text-primary-text hover:text-purple-400
+           transition-colors"
                         >
                             <div class="flex items-center gap-3">
                                 <!-- GitHub -->

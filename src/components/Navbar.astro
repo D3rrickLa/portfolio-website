@@ -10,19 +10,31 @@ const navbarProps: NavbarProps[] = [
     { title: "Projects", href: "#projects" },
     { title: "Contact", href: "#contact" },
 ];
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 
 <nav class="sticky top-0 z-50 flex h-20 w-full items-center bg-brand-bg px-6">
     <div class="max-w-screen-2xl mx-auto w-full flex justify-between items-center relative">
-        <a href="#home" aria-label="Derrick La - Home">
+        <a
+            href="#home"
+            aria-label="Derrick La - Home"
+            class="relative inline-flex items-center"
+        >
+            <!-- Logo for light theme -->
             <img
                 src={`${base}logo_dark.svg`}
-                alt="Derrick La"
+                alt=""
                 class="logo-light h-10 w-auto"
+                aria-hidden="true"
             />
 
-            <img src={`${base}logo_light.svg`} alt="" class="logo-dark h-10 w-auto" />
+            <!-- Logo for dark theme -->
+            <img
+                src={`${base}logo_light.svg`}
+                alt=""
+                class="logo-dark h-10 w-auto"
+                aria-hidden="true"
+            />
         </a>
 
         <input type="checkbox" id="menu-toggle" class="peer hidden" />
@@ -99,5 +111,45 @@ const base = import.meta.env.BASE_URL;
 
     :global(html[data-theme="dark"]) .logo-dark {
         display: block;
+    }
+</style>
+
+<style>
+    /* Default: dark theme */
+    .logo-light {
+        display: none;
+    }
+
+    .logo-dark {
+        display: block;
+    }
+
+    /* Explicit light theme */
+    :global(html[data-theme="light"]) .logo-light {
+        display: block;
+    }
+
+    :global(html[data-theme="light"]) .logo-dark {
+        display: none;
+    }
+
+    /* Explicit dark theme */
+    :global(html[data-theme="dark"]) .logo-light {
+        display: none;
+    }
+
+    :global(html[data-theme="dark"]) .logo-dark {
+        display: block;
+    }
+
+    /* Automatic system light theme */
+    @media (prefers-color-scheme: light) {
+        :global(html:not([data-theme])) .logo-light {
+            display: block;
+        }
+
+        :global(html:not([data-theme])) .logo-dark {
+            display: none;
+        }
     }
 </style>
