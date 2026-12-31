@@ -1,0 +1,389 @@
+---
+import ArrowUpRight from "./icons/ArrowUpRight.astro";
+
+const apiKey = import.meta.env.PUBLIC_STATIC_FORMS_KEY;
+
+interface NavLink {
+    label: string;
+    href: string;
+    icon: string;
+}
+
+const navItems: NavLink[] = [
+    {
+        label: "GitHub",
+        href: "https://github.com/D3rrickla",
+        icon: "github",
+    },
+    {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/in/derrick-la/",
+        icon: "linkedin",
+    },
+    {
+        label: "Resume (PDF)",
+        href: `${import.meta.env.BASE_URL}resume`,
+        icon: "resume",
+    },
+];
+---
+
+<div class="max-w-5xl">
+    <!-- Section label -->
+    <div class="flex items-center gap-4 mb-12">
+        <span class="font-mono text-xs sm:text-sm uppercase tracking-widest text-brand-muted">
+            04 / CONTACT
+        </span>
+
+        <div class="h-px flex-1 bg-brand-muted/20"></div>
+    </div>
+
+    <!-- Success message -->
+    <div
+        id="success-message"
+        class="hidden py-16"
+        role="status"
+        aria-live="polite"
+    >
+        <div
+            class="inline-flex items-center justify-center w-12 h-12
+                   rounded-full border border-green-500/30
+                   text-green-400 mb-6"
+        >
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                <path d="M5 12l4 4L19 6" />
+            </svg>
+        </div>
+
+        <h2 class="text-3xl sm:text-4xl font-semibold text-primary-text mb-4">
+            Message sent.
+        </h2>
+
+        <p class="text-brand-muted text-lg">
+            Thanks for reaching out! I'll get back to you as soon as I can.
+        </p>
+    </div>
+
+    <!-- Contact content -->
+    <div
+        id="contact-grid"
+        class="grid grid-cols-1 md:grid-cols-5 gap-12 md:gap-16"
+    >
+        <!-- Left column -->
+        <div class="md:col-span-2">
+            <h2
+                class="text-3xl sm:text-4xl font-semibold tracking-tight
+                       text-primary-text mb-6"
+            >
+                Let's connect.
+            </h2>
+
+            <p class="text-base sm:text-lg text-brand-muted leading-relaxed mb-10">
+                Have an opportunity, a project idea, or just want to talk about
+                technology? Feel free to reach out. I'm always happy to connect.
+            </p>
+
+            <!-- Social links -->
+            <div class="space-y-4">
+                <p class="font-mono text-xs uppercase tracking-widest text-brand-muted">
+                    Find me online
+                </p>
+
+                <div class="flex flex-col gap-3">
+                    {navItems.map((item) => (
+                        <a
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="group flex items-center justify-between
+                            py-3 border-b border-brand-muted/20
+                            hover:border-purple-400/50
+                            transition-colors"
+                        >
+                            <div class="flex items-center gap-3">
+                                <!-- GitHub -->
+                                {item.icon === "github" && (
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 24 24"
+                                        width="20"
+                                        height="20"
+                                        fill="currentColor"
+                                        aria-hidden="true"
+                                        class="text-brand-muted group-hover:text-purple-400 transition-colors"
+                                    >
+                                        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.16c-3.2.7-3.88-1.36-3.88-1.36-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.73-1.53-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.47.11-3.06 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.73 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.77.11 3.06.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.77 1.06.77 2.14v3.17c0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                                    </svg>
+                                )}
+
+                                <!-- LinkedIn -->
+                                {item.icon === "linkedin" && (
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 24 24"
+                                        width="20"
+                                        height="20"
+                                        fill="currentColor"
+                                        aria-hidden="true"
+                                        class="text-brand-muted group-hover:text-purple-400 transition-colors"
+                                    >
+                                        <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.75H4.98V9.2h2.95v9.55ZM6.45 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.3 10.85H15.8V14.1c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.51V9.2h2.83v1.3h.04c.39-.74 1.35-1.52 2.78-1.52 2.97 0 3.52 1.96 3.52 4.51v5.26Z" />
+                                    </svg>
+                                )}
+
+                                <!-- Résumé -->
+                                {item.icon === "resume" && (
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 24 24"
+                                        width="20"
+                                        height="20"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.8"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                        class="text-brand-muted group-hover:text-purple-400 transition-colors"
+                                    >
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+                                        <path d="M14 2v6h6" />
+                                        <path d="M8 13h8" />
+                                        <path d="M8 17h8" />
+                                    </svg>
+                                )}
+
+                                <span
+                                    class="text-primary-text font-medium
+                               group-hover:text-purple-400
+                               transition-colors"
+                                >
+                                    {item.label}
+                                </span>
+                            </div>
+
+                            <!-- External link arrow -->
+                            <ArrowUpRight
+                                size={18}
+                                className="text-brand-muted group-hover:text-purple-400 transition-colors"
+                            />
+                        </a>
+                    ))}
+                </div>
+            </div>
+        </div>
+
+        <!-- Right column: Contact form -->
+        <form
+            id="contact-form"
+            action="https://api.staticforms.dev/submit"
+            method="POST"
+            class="md:col-span-3 space-y-6"
+        >
+            <input type="hidden" name="apiKey" value={apiKey} />
+
+            <!-- Honeypot -->
+            <div class="hidden" aria-hidden="true">
+                <label for="contact-website">Website</label>
+                <input
+                    id="contact-website"
+                    type="text"
+                    name="_honey"
+                    tabindex="-1"
+                    autocomplete="off"
+                />
+            </div>
+
+            <input
+                type="hidden"
+                name="subject"
+                value="Portfolio Contact Form Submission"
+            />
+
+            <!-- Name -->
+            <div>
+                <label
+                    for="name"
+                    class="block text-sm font-medium text-primary-text mb-2"
+                >
+                    Name
+                </label>
+
+                <input
+                    id="name"
+                    type="text"
+                    name="name"
+                    placeholder="Your name"
+                    autocomplete="name"
+                    required
+                    class="w-full rounded-lg bg-transparent
+                           border border-brand-muted/30
+                           px-4 py-3 text-base text-primary-text
+                           placeholder:text-brand-muted/50
+                           focus:outline-none focus:border-purple-400
+                           transition-colors"
+                />
+            </div>
+
+            <!-- Email -->
+            <div>
+                <label
+                    for="email"
+                    class="block text-sm font-medium text-primary-text mb-2"
+                >
+                    Email address
+                </label>
+
+                <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                    class="w-full rounded-lg bg-transparent
+                           border border-brand-muted/30
+                           px-4 py-3 text-base text-primary-text
+                           placeholder:text-brand-muted/50
+                           focus:outline-none focus:border-purple-400
+                           transition-colors"
+                />
+            </div>
+
+            <!-- Message -->
+            <div>
+                <div class="flex justify-between items-center mb-2">
+                    <label
+                        for="message"
+                        class="block text-sm font-medium text-primary-text"
+                    >
+                        Message
+                    </label>
+
+                    <span
+                        id="char-count"
+                        class="font-mono text-xs text-brand-muted"
+                    >
+                        0 / 2000
+                    </span>
+                </div>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="6"
+                    maxlength="2000"
+                    placeholder="What's on your mind?"
+                    required
+                    class="w-full rounded-lg bg-transparent
+                           border border-brand-muted/30
+                           px-4 py-3 text-base text-primary-text
+                           placeholder:text-brand-muted/50
+                           focus:outline-none focus:border-purple-400
+                           transition-colors resize-y"
+                ></textarea>
+            </div>
+
+            <!-- Submit -->
+            <button
+                id="submit-btn"
+                type="submit"
+                class="group inline-flex items-center gap-3
+                       rounded-lg bg-primary-text primary-text
+                       px-6 py-3 text-sm font-semibold
+                       hover:bg-purple-400 transition-colors
+                       disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+                <span id="submit-label">Send message</span>
+
+                <!-- Arrow up-right -->
+                <ArrowUpRight
+                    size={18}
+                    className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+            </button>
+
+            <p id="form-error" class="hidden text-sm text-red-400" role="alert">
+                Something went wrong. Please try again.
+            </p>
+        </form>
+    </div>
+</div>
+
+<script>
+    const form = document.getElementById(
+        "contact-form",
+    ) as HTMLFormElement | null;
+
+    const contactGrid = document.getElementById("contact-grid");
+    const successMessage = document.getElementById("success-message");
+
+    const submitBtn = document.getElementById(
+        "submit-btn",
+    ) as HTMLButtonElement | null;
+
+    const submitLabel = document.getElementById("submit-label");
+
+    const textarea = document.getElementById(
+        "message",
+    ) as HTMLTextAreaElement | null;
+
+    const charCount = document.getElementById("char-count");
+    const formError = document.getElementById("form-error");
+
+    // Character counter
+    textarea?.addEventListener("input", () => {
+        if (!charCount) return;
+
+        const length = textarea.value.length;
+
+        charCount.textContent = `${length} / 2000`;
+
+        charCount.classList.toggle("text-amber-400", length >= 1900);
+    });
+
+    // Form submission
+    form?.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        if (!submitBtn || !submitLabel) return;
+
+        submitBtn.disabled = true;
+        submitLabel.textContent = "Sending...";
+
+        formError?.classList.add("hidden");
+
+        try {
+            const response = await fetch(form.action, {
+                method: "POST",
+                body: new FormData(form),
+                headers: {
+                    Accept: "application/json",
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error("Submission failed");
+            }
+
+            contactGrid?.classList.add("hidden");
+            successMessage?.classList.remove("hidden");
+        } catch (error) {
+            formError?.classList.remove("hidden");
+
+            submitBtn.disabled = false;
+            submitLabel.textContent = "Send message";
+        }
+    });
+</script>

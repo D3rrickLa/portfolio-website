@@ -1,0 +1,131 @@
+---
+interface ExperienceProps {
+    title: string;
+    company: string;
+    location: string;
+    startDate: string;
+    endDate: string;
+    description: string;
+    techStack: string[];
+}
+
+const experienceItems: ExperienceProps[] = [
+    {
+        title: "IT & Administrative Assistant",
+        company: "Punjabi Community Health Services",
+        location: "Brampton, ON",
+        startDate: "Jun 2026",
+        endDate: "Jul 2026",
+        description:
+            "Supported day-to-day IT operations and administrative workflows.",
+        techStack: ["PowerShell", "Microsoft Office", "Intune"],
+    },
+    {
+        title: "Cybersecurity Analyst",
+        company: "PointClickCare",
+        location: "Mississauga, ON",
+        startDate: "Jan 2025",
+        endDate: "Apr 2025",
+        description:
+            "Monitored and investigated security threats and incidents.",
+        techStack: ["Python", "Intune", "Microsoft Defender", "CrowdStrike"],
+    },
+    {
+        title: "Software Engineering Research Assistant",
+        company: "Health and Rehab Research Inc",
+        location: "Mississauga, ON",
+        startDate: "Sep 2023",
+        endDate: "Dec 2023",
+        description:
+            "Contributed to research and development of software solutions for healthcare applications.",
+        techStack: ["Python", "TensorFlow", "NumPy", "Pandas"],
+    },
+    {
+        title: "Test Automation Developer",
+        company: "Evertz Microsystems",
+        location: "Burlington, ON",
+        startDate: "Jan 2023",
+        endDate: "Apr 2023",
+        description:
+            "Developed and maintained automated testing solutions for software applications.",
+        techStack: ["Linux", "Python", "JavaScript", "HTML"],
+    },
+];
+---
+
+<div class="max-w-5xl">
+    <!-- Section label -->
+    <div class="flex items-center gap-4 mb-12">
+        <span class="font-mono text-xs sm:text-sm uppercase tracking-widest text-brand-muted">
+            02 / EXPERIENCE
+        </span>
+
+        <div class="h-px flex-1 bg-brand-muted/20"></div>
+    </div>
+
+    <!-- Section heading -->
+    <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-primary-text mb-16">
+        Where I've worked.
+    </h2>
+
+    <!-- Experience list -->
+    <div class="divide-y divide-brand-muted/20">
+        {experienceItems.map((item) => (
+            <article
+                class="group grid grid-cols-1 md:grid-cols-[180px_1fr]
+                       gap-4 md:gap-12 py-10 first:pt-0"
+            >
+                <!-- Dates -->
+                <div>
+                    <span class="font-mono text-xs sm:text-sm text-brand-muted">
+                        {item.startDate} - {item.endDate}
+                    </span>
+                </div>
+
+                <!-- Experience details -->
+                <div>
+                    <!-- Role -->
+                    <h3
+                        class="text-xl sm:text-2xl font-semibold
+                               text-primary-text tracking-tight mb-2"
+                    >
+                        {item.title}
+                    </h3>
+
+                    <!-- Company and location -->
+                    <div
+                        class="flex flex-wrap items-center gap-x-3 gap-y-1
+                               text-sm text-brand-muted mb-5"
+                    >
+                        <span>{item.company}</span>
+
+                        <span aria-hidden="true">·</span>
+
+                        <span>{item.location}</span>
+                    </div>
+
+                    <!-- Description -->
+                    <p
+                        class="text-base text-brand-muted
+                               leading-relaxed max-w-2xl mb-6"
+                    >
+                        {item.description}
+                    </p>
+
+                    <!-- Technologies -->
+                    <div class="flex flex-wrap gap-2">
+                        {item.techStack.map((tech) => (
+                            <span
+                                class="font-mono text-xs text-brand-muted
+                                       border border-brand-muted/20
+                                       rounded-md px-3 py-1.5"
+                            >
+                                {tech}
+                            </span>
+                        ))}
+                    </div>
+                </div>
+            </article>
+        ))}
+    </div>
+</div>
